@@ -22,7 +22,7 @@ public class SteamService {
         this.restClient = RestClient.create("https://store.steampowered.com/api");
     }
 
-    public Optional<DatosJuegoSteam> obtenerJuego(int appid) {
+    public Optional<DatosJuegoSteam> cargarDatosJuego(int appid) {
         Map<String, RespuestaSteam> mapa = null;
         try {
             mapa = restClient.get().uri(uriBuilder -> uriBuilder
