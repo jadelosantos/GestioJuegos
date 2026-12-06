@@ -5,6 +5,7 @@ import com.gestiojuegos.app.model.steam.Captura;
 import com.gestiojuegos.app.model.steam.DatosJuegoSteam;
 import com.gestiojuegos.app.model.steam.Genero;
 import com.gestiojuegos.app.model.steamgriddb.ImagenGridDb;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -21,6 +22,7 @@ public class JuegoService {
         this.steamGridDbService = steamGridDbService;
     }
 
+    @Cacheable(value = "juegos", unless = "#result == null")
     public Optional<Juego> obtenerJuego(int appid) {
         Optional<DatosJuegoSteam> datosJuego = steamService.cargarDatosJuego(appid);
         if (datosJuego.isEmpty()) {
