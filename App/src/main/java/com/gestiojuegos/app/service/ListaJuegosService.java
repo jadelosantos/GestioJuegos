@@ -28,8 +28,11 @@ public class ListaJuegosService {
         try (InputStream leer = jsonJuegos.getInputStream()){
            juegos = mapeador.readValue(leer, new TypeReference<List<JuegoCurado>>(){});
             log.info("Juegos cargados: {}",juegos.size());
-        }catch (IllegalStateException | IOException e){
-            log.warn("No se pudo leer juegos-curados.json" + e.getLocalizedMessage());
+        }catch (IOException e){
+            throw new IllegalStateException(
+                    "No se pudo leer el archivo juegos-curados.json",
+                    e
+            );
         }
     }
 
