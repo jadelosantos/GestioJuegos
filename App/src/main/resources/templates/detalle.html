@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle</title>
+
+    <style>
+        h1{
+
+            color: black;
+            text-align: center;
+            font-weight: bold;
+            font-size: 50px;
+        }
+
+        #encabezado{
+
+            width: 98%;
+            height: 100px;
+            background-color: skyblue;
+            padding-top: 10px;
+            padding-bottom: 50px;
+            padding-left: 20px;
+            padding-right: 20px;
+            margin-bottom: 50px;
+
+
+
+        }
+
+        #cuerpo{
+
+            width: 97%;
+            height: 500px;
+            background-color: black;
+            margin-bottom: 10px;
+            padding: 80px 30px 10px;
+            color: white;
+            /* arriba, derecha, abajo, izquierda */
+
+        }
+
+        #textonav a{
+            font-size: 100px;
+            font-weight: bold;
+            display: block;
+            padding-bottom: 20px;
+        }
+
+        .tarjeta {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            padding: 20px;
+            background-color: #222;
+            border-radius: 12px;
+        }
+
+        .portada {
+            width: 220px;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .datos {
+            flex: 1;
+        }
+
+    </style>
+</head>
+<body>
+    <header id="encabezado">
+        <h1>Detalle</h1>
+        <a th:href="@{/}">Volver atras</a>
+    </header>
+
+    <div id="cuerpo">
+        <div style="padding-bottom: 30px">
+            <form th:action="@{/detalle}" method="get">
+            <label for="appid">ID del juego:</label>
+            <input id="appid" name="appid" type="number" required>
+            <button type="submit">Ver detalle</button>
+        </form>
+        </div>
+        <div class="tarjeta">
+            <img class="portada" th:src="${juego.portadaUrl}" th:alt="${juego.nombre}">
+
+            <div class="datos">
+                <h2 th:text="${juego.nombre}">Nombre del juego</h2>
+                <p>Fecha: <span th:text="${juego.fechaLanzamiento}"></span></p>
+                <p>Géneros: <span th:text="${juego.generos}"></span></p>
+                <p>Precio: <span th:text="${juego.precio}"></span></p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

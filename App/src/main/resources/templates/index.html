@@ -3,8 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <title>GestioJuegos</title>
+
+    <style>
+        h1{
+
+            color: black;
+            text-align: center;
+            font-weight: bold;
+            font-size: 50px;
+        }
+
+        #encabezado{
+
+            width: 98%;
+            height: 80px;
+            background-color: skyblue;
+            padding-top: 10px;
+            padding-bottom: 50px;
+            padding-left: 20px;
+            padding-right: 20px;
+            margin-bottom: 0px;
+
+
+
+        }
+
+        #cuerpo{
+
+            width: 97%;
+            height: 100px;
+            background-color: black;
+            margin-bottom: 10px;
+            padding: 10px 30px 10px;
+            color: white;
+            /* arriba, derecha, abajo, izquierda */
+
+        }
+
+        #textonav a{
+            font-size: 100px;
+            font-weight: bold;
+            display: block;
+            padding-bottom: 20px;
+        }
+
+    </style>
 </head>
 <body>
-<h1>Funciona</h1>
+    <header id="encabezado">
+        <h1>Bienvenido a la web</h1>
+    </header>
+    <br>
+    <div id="cuerpo">
+        <form th:action="@{/detalle}" method="get">
+            <label for="appid">ID del juego:</label>
+            <input id="appid" name="appid" type="number" required>
+            <button type="submit">Ver detalle</button>
+        </form>
+    </div>
 </body>
 </html>
