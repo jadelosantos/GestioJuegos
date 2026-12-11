@@ -25,6 +25,11 @@ public class PreCargaService {
 
     @EventListener(ApplicationReadyEvent.class)
     public void iniciarPrecarga() {
+        if(!precargaActiva){
+            log.info("Precarga desactivada (catalogo.precarga=false)");
+            return;
+        }
+        log.info("Iniciando precarga...");
         Thread hiloFondo = new Thread(() -> precargar());
         hiloFondo.setName("precarga-catalogo");
         hiloFondo.setDaemon(true);
@@ -37,20 +42,16 @@ public class PreCargaService {
         int vacios = 0;
         int dudosos = 0;
 
-        if(!precargaActiva){
-            log.info("Precarga desactivada (catalogo.precarga=false");
-            return;
-        }
 
         for (JuegoCurado curado : listaJuegosService.getJuegos()) {
             try {
                 Optional<Juego> juegoSteam = juegoService.obtenerJuego(curado.appid());
-                String nombreCurado = curado.nombre().toLowerCase();
+                String nombreCurado = normalizar(curado.nombre());
                 if (juegoSteam.isEmpty()) {
                     vacios++;
                     log.warn("Juego vacio: {} , {}", curado.appid(), curado.nombre());
                 } else {
-                    String nombreSteam = juegoSteam.get().nombre().toLowerCase();
+                    String nombreSteam = normalizar(juegoSteam.get().nombre());
                     if (!nombreSteam.contains(nombreCurado) && !nombreCurado.contains(nombreSteam)) {
                         dudosos++;
                         cargados++;
@@ -71,5 +72,9 @@ public class PreCargaService {
             }
         }
             log.info("Cargados (incluye dudosos): {} , Dudosos: {}, Vacios: {} , TE: {} ", cargados, dudosos, vacios, (System.currentTimeMillis() - inicio) / 1000);
+    }
+
+    private String normalizar(String texto){
+        return texto.toLowerCase().replaceAll("[^\\p{L}\\p{N}]", "");
     }
 }

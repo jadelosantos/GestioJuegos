@@ -24,7 +24,7 @@ public class ListaJuegosService {
 
     @PostConstruct
     public void cargar(){
-        ClassPathResource jsonJuegos = new ClassPathResource("juegos-curados.json");
+        ClassPathResource jsonJuegos = new ClassPathResource("juegos-desarrollo.json");
         try (InputStream leer = jsonJuegos.getInputStream()){
            juegos = mapeador.readValue(leer, new TypeReference<List<JuegoCurado>>(){});
             log.info("Juegos cargados: {}",juegos.size());

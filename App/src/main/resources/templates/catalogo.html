@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catalogo</title>
+
+    <style>
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .tarjeta {
+            background-color: #222;
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .tarjeta img {
+            display: block;
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .datos {
+            padding: 12px;
+        }
+
+        .carrusel {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+        }
+
+        .carrusel img {
+            flex: 0 0 300px;
+            width: 300px;
+            height: 170px;
+            object-fit: cover;
+            scroll-snap-align: start;
+        }
+    </style>
+</head>
+<body>
+        <main class="catalogo">
+            <article class="tarjeta" th:each="juego : ${juegos}"
+                     th:style="|background-image: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url('${juego.heroUrl}')|">
+                <img th:src="${juego.portadaUrl}"
+                     th:alt="${juego.nombre}"
+                     loading="lazy">
+                <div class="datos">
+                    <h2 th:text="${juego.nombre}">Nombre del juego</h2>
+                    <h2 th:text="${juego.descripcion}">Descripcion</h2>
+                    <h2 th:text="${juego.edadRequerida}">EdadRequerida</h2>
+                    <h2 th:text="${juego.soporteMando}">SoporteMando</h2>
+                    <h3>Publishers</h3>
+                    <span th:each="publisher : ${juego.publishers}"
+                          th:text="${publisher}">Publisher</span>
+                    <h3>Nota en metacritic:</h3>
+                    <p th:text="${juego.metacritic}">nota</p>
+                    <a th:href="${juego.metacriticUrl}"
+                       th:text="${juego.metacriticUrl}"
+                       target="_blank"
+                       rel="noopener noreferrer">Ver en Metacritic</a>
+                    <p th:if="${juego.fechaLanzamiento != null}" th:text="${juego.fechaLanzamiento}">Fecha De Lanzamiento</p>
+                    <p th:if="${juego.fechaLanzamiento == null and juego.proximamente}">Próximamente</p>
+                    <h3>Generos:</h3>
+                    <span th:each="genero : ${juego.generos}"
+                          th:text="${genero}">Generos</span>
+                    <div class="carrusel">
+                        <img th:each="captura : ${juego.capturas}"
+                             th:src="${captura.pathFull}"
+                             th:alt="${'Captura de ' + juego.nombre}"
+                             loading="lazy">
+                    </div>
+                </div>
+            </article>
+        </main>
+</body>
+</html>
