@@ -13,7 +13,7 @@ import java.util.List;
 public class HomeController {
 
     private final CatalogoService catalogoService;
-    private static final int TAMANIOPAGINA = 12;
+    private static final int TAMANIOPAGINA = 6;
 
     public HomeController(CatalogoService catalogoService) {
         this.catalogoService = catalogoService;

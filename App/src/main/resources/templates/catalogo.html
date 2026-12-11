@@ -6,6 +6,21 @@
     <title>Catalogo</title>
 
     <style>
+
+        .encabezado{
+
+            width: 98%;
+            height: 100px;
+            background-color: skyblue;
+            padding-top: 10px;
+            padding-bottom: 50px;
+            padding-left: 20px;
+            padding-right: 20px;
+            margin-bottom: 50px;
+
+
+
+        }
         .catalogo {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -49,7 +64,31 @@
     </style>
 </head>
 <body>
+<header class="encabezado">
+    <form th:action="@{/}" method="get">
+        <label for="genero">Buscar por género:</label>
+
+        <select name="genero" id="genero">
+            <option value="">Todos</option>
+            <option th:each="genero : ${generos}"
+                    th:value="${genero}"
+                    th:text="${genero}">
+                Género
+            </option>
+        </select>
+
+        <button type="submit">Filtrar</button>
+    </form>
+    <a th:if="${paginaActual > 0}" th:href="@{/(pagina=${paginaActual - 1}, genero=${generoActual})}">
+        <button type="button">Anterior</button>
+    </a>
+
+    <a th:if="${paginaActual} + 1 < ${totalPaginas}" th:href="@{/(pagina=${paginaActual + 1}, genero=${generoActual})}">
+        <button type="button">Siguiente</button>
+    </a>
+</header>
         <main class="catalogo">
+            <p th:if="${juegos.isEmpty()}">No hay juegos</p>
             <article class="tarjeta" th:each="juego : ${juegos}"
                      th:style="|background-image: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url('${juego.heroUrl}')|">
                 <img th:src="${juego.portadaUrl}"
@@ -69,8 +108,8 @@
                        th:text="${juego.metacriticUrl}"
                        target="_blank"
                        rel="noopener noreferrer">Ver en Metacritic</a>
+                    <p th:if="${juego.proximamente}">Próximamente</p>
                     <p th:if="${juego.fechaLanzamiento != null}" th:text="${juego.fechaLanzamiento}">Fecha De Lanzamiento</p>
-                    <p th:if="${juego.fechaLanzamiento == null and juego.proximamente}">Próximamente</p>
                     <h3>Generos:</h3>
                     <span th:each="genero : ${juego.generos}"
                           th:text="${genero}">Generos</span>
