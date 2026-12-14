@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Juego no encontrado</title>
+
+    <style>
+        h1{
+
+            color: black;
+            text-align: center;
+            font-weight: bold;
+            font-size: 50px;
+        }
+
+        #encabezado{
+
+            width: 98%;
+            height: 100px;
+            background-color: skyblue;
+            padding-top: 10px;
+            padding-bottom: 50px;
+            padding-left: 20px;
+            padding-right: 20px;
+            margin-bottom: 50px;
+
+
+
+        }
+
+        #cuerpo{
+
+            width: 97%;
+            height: 500px;
+            background-color: black;
+            margin-bottom: 10px;
+            padding: 80px 30px 10px;
+            color: white;
+            /* arriba, derecha, abajo, izquierda */
+
+        }
+
+        #textonav a{
+            font-size: 100px;
+            font-weight: bold;
+            display: block;
+            padding-bottom: 20px;
+        }
+
+        .tarjeta {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            padding: 20px;
+            background-color: #222;
+            border-radius: 12px;
+        }
+
+        .portada {
+            width: 220px;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .datos {
+            flex: 1;
+        }
+
+    </style>
+</head>
+<body>
+    <header id="encabezado">
+        <h1>Juego no encontrado</h1>
+        <a th:href="@{/}">Volver atras</a>
+    </header>
+
+    <div id="cuerpo">
+        <div style="padding-bottom: 30px">
+            <form th:action="@{/detalle}" method="get">
+            <label for="appid">ID del juego:</label>
+            <input id="appid" name="appid" type="number" required>
+            <button type="submit">Ver detalle</button>
+        </form>
+        </div>
+        <div class="tarjeta">
+            <div class="datos">
+                <h2>Juego no encontrado</h2>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

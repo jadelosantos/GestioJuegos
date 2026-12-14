@@ -99,6 +99,8 @@
                     <h2 th:text="${juego.descripcion}">Descripcion</h2>
                     <h2 th:text="${juego.edadRequerida}">EdadRequerida</h2>
                     <h2 th:text="${juego.soporteMando}">SoporteMando</h2>
+                    <a th:href="@{/detalle(appid=${juego.appid})}"
+                       rel="noopener noreferrer">Detalle</a>
                     <h3>Publishers</h3>
                     <span th:each="publisher : ${juego.publishers}"
                           th:text="${publisher}">Publisher</span>
@@ -110,8 +112,7 @@
                     <p th:if="${juego.proximamente}">Próximamente</p>
                     <p th:if="${juego.fechaLanzamiento != null}" th:text="${juego.fechaLanzamiento}">Fecha De Lanzamiento</p>
                     <h3>Generos:</h3>
-                    <span th:each="genero : ${juego.generos}"
-                          th:text="${genero}">Generos</span>
+                    <span th:text="${juego.generos}"></span>
                     <div class="carrusel">
                         <img th:each="captura : ${juego.capturas}"
                              th:src="${captura.pathFull}"

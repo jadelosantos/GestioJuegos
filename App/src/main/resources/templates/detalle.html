@@ -88,10 +88,27 @@
 
             <div class="datos">
                 <h2 th:text="${juego.nombre}">Nombre del juego</h2>
-                <p>Fecha: <span th:text="${juego.fechaLanzamiento}"></span></p>
+                <p th:if="${juego.fechaLanzamiento != null}" th:text="${juego.fechaLanzamiento}">Fecha De Lanzamiento</p>
                 <p>Géneros: <span th:text="${juego.generos}"></span></p>
                 <p>Precio: <span th:text="${juego.precio}"></span></p>
                 <p>Descripcion: <span th:text="${juego.descripcion}"></span></p>
+                <p>Edad requerida: <span th:text="${juego.edadRequerida}"></span></p>
+                <p>Soporte para mando: <span th:text="${juego.soporteMando}"></span></p>
+                <h3>Publishers</h3>
+                <span th:each="publisher : ${juego.publishers}"
+                      th:text="${publisher}">Publisher</span>
+                <h3>Nota en metacritic:</h3>
+                <p th:text="${juego.metacritic}">nota</p>
+                <a th:href="${juego.metacriticUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer">Ver en Metacritic</a>
+                <p th:if="${juego.proximamente}">Próximamente</p>
+                <div class="carrusel">
+                    <img th:each="captura : ${juego.capturas}"
+                         th:src="${captura.pathFull}"
+                         th:alt="${'Captura de ' + juego.nombre}"
+                         loading="lazy">
+                </div>
             </div>
         </div>
     </div>

@@ -11,18 +11,9 @@ import java.util.Optional;
 @Controller
 public class JuegoController {
 
-    private final SteamService steamService;
-    private final SteamGridDbService steamGridDbService;
     private final JuegoService juegoService;
-    private final ListaJuegosService listaJuegosService;
-    public JuegoController(SteamService steamService,
-                           SteamGridDbService steamGridDbService,
-                           JuegoService juegoService,
-                           ListaJuegosService listaJuegosService) {
-        this.steamService = steamService;
-        this.steamGridDbService = steamGridDbService;
+    public JuegoController(JuegoService juegoService) {
         this.juegoService = juegoService;
-        this.listaJuegosService = listaJuegosService;
 
     }
 
