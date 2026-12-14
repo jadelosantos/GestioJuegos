@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión | GestioJuegos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 0 16px;
+        }
+
+        section {
+            margin-bottom: 32px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        label, input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        input, button {
+            padding: 10px;
+        }
+
+        #mensaje {
+            min-height: 1.5em;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>GestioJuegos</h1>
+    <a th:href="@{/}">Volver al inicio</a>
+</header>
+
+<main>
+    <p id="mensaje" role="status" aria-live="polite"></p>
+
+    <section>
+        <h2>Iniciar sesión</h2>
+        <form id="formulario-login">
+            <label for="email-login">Correo electrónico</label>
+            <input id="email-login" name="email" type="email" autocomplete="email" required>
+
+            <label for="password-login">Contraseña</label>
+            <input id="password-login" name="password" type="password"
+                   autocomplete="current-password" required>
+
+            <button type="submit">Entrar</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Crear cuenta</h2>
+        <form id="formulario-registro">
+            <label for="email-registro">Correo electrónico</label>
+            <input id="email-registro" name="email" type="email"
+                   autocomplete="email" required>
+
+            <label for="password-registro">Contraseña</label>
+            <input id="password-registro" name="password" type="password"
+                   autocomplete="new-password" required>
+
+            <button type="submit">Registrarme</button>
+        </form>
+    </section>
+</main>
+
+<script type="module" src="/js/login.js"></script>
+</body>
+</html>
