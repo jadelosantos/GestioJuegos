@@ -52,7 +52,7 @@
 
             <label for="password-login">Contraseña</label>
             <input id="password-login" name="password" type="password"
-                   autocomplete="current-password" required>
+                   autocomplete="current-password" minlength="6" required>
 
             <button type="submit">Entrar</button>
         </form>
@@ -74,6 +74,6 @@
     </section>
 </main>
 
-<script type="module" src="/js/login.js"></script>
+<script type="module" th:src="@{/js/login.js}"></script>
 </body>
 </html>

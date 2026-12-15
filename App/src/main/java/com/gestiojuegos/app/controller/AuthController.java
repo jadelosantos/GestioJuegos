@@ -20,18 +20,17 @@ public class AuthController{
     @PostMapping("/auth/sesion")
     public ResponseEntity<Void> sesion(HttpSession sesion,@RequestBody SolicitudSesion solicitud){
         try {
-        if(solicitud.idToken() == null) {
+        if(solicitud.idToken() == null || solicitud.idToken().isBlank()) {
              return ResponseEntity.badRequest().build();
         }
-        FirebaseToken token = null;
-            token = FirebaseAuth.getInstance().verifyIdToken(solicitud.idToken());
+        FirebaseToken token = FirebaseAuth.getInstance().verifyIdToken(solicitud.idToken());
         String uid = token.getUid();
        String email = token.getEmail();
        sesion.setAttribute(ATRIBUTO_UID,uid);
        sesion.setAttribute(ATRIBUTO_EMAIL,email);
        return ResponseEntity.ok().build();
         } catch (FirebaseAuthException e) {
-            log.warn("El token viene vacio");
+            log.warn("Token de Firebase rechazado");
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
     }
