@@ -77,8 +77,9 @@
                 Género
             </option>
         </select>
-        <button type="button" id="boton-salir">Cerrar sesión</button>
-
+        <p th:text="${emailUsuario}">sin sesion</p>
+        <button th:if="${emailUsuario != null}" type="button" id="boton-salir">Cerrar sesión</button>
+        <button th:if="${emailUsuario == null}" type="button" id="boton-login">Iniciar sesion</button>
         <button type="submit">Filtrar</button>
     </form>
     <a th:if="${paginaActual > 0}" th:href="@{/(pagina=${paginaActual - 1}, genero=${generoActual})}">
@@ -125,4 +126,10 @@
             </article>
         </main>
 </body>
+<script>
+    const botonLogin = document.getElementById("boton-login");
+    botonLogin.addEventListener("click",async () => {
+        window.location.href = "/login"
+    });
+</script>
 </html>

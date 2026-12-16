@@ -6,9 +6,7 @@ const botonSalir = document.getElementById("boton-salir");
 if (botonSalir) {
     botonSalir.addEventListener("click", async () => {
         try {
-            // 1. El servidor olvida la sesión
             await fetch("/auth/logout", { method: "POST" });
-            // 2. Firebase olvida la sesión del navegador
             await signOut(auth);
         } catch (error) {
             console.error(error);
