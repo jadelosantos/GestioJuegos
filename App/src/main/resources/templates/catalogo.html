@@ -77,6 +77,9 @@
                 Género
             </option>
         </select>
+        <a th:href="@{/listas}"
+           target="_blank"
+           rel="noopener noreferrer">Listas</a>
         <p th:text="${emailUsuario}">sin sesion</p>
         <button th:if="${emailUsuario != null}" type="button" id="boton-salir">Cerrar sesión</button>
         <button th:if="${emailUsuario == null}" type="button" id="boton-login">Iniciar sesion</button>
