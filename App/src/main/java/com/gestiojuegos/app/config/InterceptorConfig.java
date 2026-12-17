@@ -1,22 +1,21 @@
 package com.gestiojuegos.app.config;
 
-import com.gestiojuegos.app.controller.Interceptor;
+import com.gestiojuegos.app.controller.AutenticacionInterceptor;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class InterceptorConfig implements WebMvcConfigurer {
 
-    private final Interceptor interceptor;
+    private final AutenticacionInterceptor autenticacionInterceptor;
 
-    public InterceptorConfig(Interceptor interceptor) {
-        this.interceptor = interceptor;
+    public InterceptorConfig(AutenticacionInterceptor autenticacionInterceptor) {
+        this.autenticacionInterceptor = autenticacionInterceptor;
     }
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(interceptor).addPathPatterns("/listas","/listas/**");
+        registry.addInterceptor(autenticacionInterceptor).addPathPatterns("/listas","/listas/**");
     }
 }
