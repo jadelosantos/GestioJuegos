@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController{
     public static final String ATRIBUTO_UID = "uid";
     public static final String ATRIBUTO_EMAIL = "email";
-    private UsuarioService usuarioService;
+    private final UsuarioService usuarioService;
 
     public AuthController(UsuarioService usuarioService) {
         this.usuarioService = usuarioService;

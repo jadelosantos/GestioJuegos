@@ -1,11 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Listas</title>
 </head>
 <body>
-    <h2>prueba</h2>
+<a th:href="@{/}">Volver al catálogo</a>
+<h2>Mis listas</h2>
+
+<p th:if="${listas.isEmpty()}">No tienes listas</p>
+
+<ul>
+    <li th:each="lista : ${listas}">
+        <strong th:text="${lista.nombre}">Nombre</strong>
+        <span th:text="${lista.descripcion}">Descripción</span>
+        - <span th:text="${lista.gameIds.size()}">0</span> juegos
+        <span th:if="${lista.predeterminada}">(predeterminada)</span>
+    </li>
+</ul>
 </body>
 </html>
