@@ -112,5 +112,137 @@ public class ListaService {
         }
     }
 
+    public void actualizarLista(String uid,String idLista, String nombre, String descripcion) {
+        try {
+            if(idLista == null || idLista.isBlank()){
+                throw new IllegalArgumentException("El ID de la lista esta vacio");
+            }
+
+            if (nombre == null || nombre.isBlank()) {
+                throw new IllegalArgumentException("El nombre no puede estar vacío");
+            }
+
+            String nombreLimpio = nombre.trim();
+            if (nombreLimpio.length() > 50) {
+                throw new IllegalArgumentException("Demasiados caracteres para el nombre");
+            }
+
+            String descripcionLimpia = descripcion == null ? "" : descripcion.trim();
+            if (descripcionLimpia.length() > 200) {
+                throw new IllegalArgumentException("Demasiados caracteres para la descripción");
+            }
+            List<Lista> listas = listarLista(uid);
+
+            Lista listaActual = listas.stream()
+                    .filter(lista -> lista.id().equals(idLista))
+                    .findFirst()
+                    .orElseThrow(() -> new IllegalArgumentException("La lista no existe"));
+
+            if (listaActual.predeterminada()) {
+                throw new IllegalArgumentException("La lista predeterminada no se puede editar");
+            }
+
+            boolean nombreDuplicado = listas.stream()
+                    .anyMatch(lista ->
+                            !lista.id().equals(idLista)
+                                    && lista.nombre().equalsIgnoreCase(nombreLimpio));
+
+            if (nombreDuplicado) {
+                throw new IllegalArgumentException("Ya tienes una lista con ese nombre");
+            }
+
+
+            DocumentReference referencia = firestore.collection("users")
+                    .document(uid)
+                    .collection("lists")
+                    .document(idLista);
+
+            Map<String, Object> cambios = new HashMap<>();
+            cambios.put("name", nombreLimpio);
+            cambios.put("description", descripcionLimpia);
+            cambios.put("updatedAt", FieldValue.serverTimestamp());
+
+            referencia.update(cambios).get();
+
+            log.info("Lista actualizada con id: {}", referencia.getId());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            log.error("Firestore falló al actualizar la lista {}: {}", idLista, e.getMessage());
+            throw new IllegalStateException("No se pudo actualizar la lista " + idLista, e);
+        }catch (ExecutionException e){
+            log.error("Firestore falló al actualizar la lista {}: {}", idLista, e.getMessage());
+            throw new IllegalStateException("Hubo un error en la ejecucion a la hora de actualizar la lista " + idLista, e);
+        }
+    }
+
+    public void agregarJuego(String uid,String idLista,int appid){
+        if(idLista == null || idLista.isBlank() ||appid <= 0){
+            throw new IllegalArgumentException("La lista no existe o no se puede agregar un juego con ese ID");
+        }
+
+        List<Lista> listas = listarLista(uid);
+
+        listas.stream()
+                .filter(lista -> lista.id().equals(idLista))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("La lista no existe"));
+
+        DocumentReference referencia = firestore.collection("users")
+                .document(uid)
+                .collection("lists")
+                .document(idLista);
+
+        Map<String, Object> cambios = new HashMap<>();
+        cambios.put("gameIds", FieldValue.arrayUnion(appid));
+        cambios.put("updatedAt", FieldValue.serverTimestamp());
+
+        try {
+            referencia.update(cambios).get();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            log.error("Firestore falló al agregar el juego: {} a  la lista {}: {}", appid, idLista, e.getMessage());
+            throw new IllegalStateException("No se pudo agregar el juego a la lista " + appid + " " + idLista, e);
+        }catch (ExecutionException e){
+            log.error("Firestore falló al agregar el juego: {} la lista {}: {}", appid, idLista, e.getMessage());
+            throw new IllegalStateException("Hubo un error en la ejecucion a la hora agregar el juego a la lista " + appid + " " + idLista, e);
+        }
+
+    }
+
+    public void quitarJuego(String uid,String idLista,int appid){
+        if(idLista == null || idLista.isBlank() ||appid <= 0){
+            throw new IllegalArgumentException("La lista no existe o no se puede agregar un juego con ese ID");
+        }
+
+        List<Lista> listas = listarLista(uid);
+
+        listas.stream()
+                .filter(lista -> lista.id().equals(idLista))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("La lista no existe"));
+
+        DocumentReference referencia = firestore.collection("users")
+                .document(uid)
+                .collection("lists")
+                .document(idLista);
+
+        Map<String, Object> cambios = new HashMap<>();
+        cambios.put("gameIds", FieldValue.arrayRemove(appid));
+        cambios.put("updatedAt", FieldValue.serverTimestamp());
+
+        try {
+            referencia.update(cambios).get();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            log.error("Firestore falló al agregar el juego: {} a  la lista {}: {}", appid, idLista, e.getMessage());
+            throw new IllegalStateException("No se pudo agregar el juego a la lista " + appid + " " + idLista, e);
+        }catch (ExecutionException e){
+            log.error("Firestore falló al agregar el juego: {} la lista {}: {}", appid, idLista, e.getMessage());
+            throw new IllegalStateException("Hubo un error en la ejecucion a la hora agregar el juego a la lista " + appid + " " + idLista, e);
+        }
+
+    }
+
+
 }
 

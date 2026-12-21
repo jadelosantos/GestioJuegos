@@ -1,5 +1,7 @@
 
 package com.gestiojuegos.app.controller;
+import com.gestiojuegos.app.model.Juego;
+import com.gestiojuegos.app.service.JuegoService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -10,15 +12,20 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 @Controller
 public class ListaController {
 
     private final ListaService listaService;
+    private final JuegoService juegoService;
 
-    public ListaController(ListaService listaService) {
+    public ListaController(ListaService listaService, JuegoService juegoService) {
         this.listaService = listaService;
+        this.juegoService = juegoService;
     }
 
     @GetMapping("/listas")
@@ -26,6 +33,18 @@ public class ListaController {
         String uid = (String) sesion.getAttribute(AuthController.ATRIBUTO_UID);
         List<Lista> listas = listaService.listarLista(uid);
         model.addAttribute("listas", listas);
+        Map<String, List<Juego>> juegosPorLista = new HashMap<>();
+
+        for (Lista lista : listas) {
+            List<Juego> juegos = lista.gameIds().stream()
+                    .map(juegoService::obtenerJuego)
+                    .flatMap(Optional::stream)
+                    .toList();
+
+            juegosPorLista.put(lista.id(), juegos);
+        }
+
+        model.addAttribute("juegosPorLista", juegosPorLista);
         return "listas";
     }
 
@@ -64,4 +83,66 @@ public class ListaController {
 
         return "redirect:/listas";
     }
+
+    @PostMapping("/listas/actualizar")
+    public String actualizarLista(
+            @RequestParam String nombre,
+            @RequestParam(required = false) String descripcion,
+            @RequestParam String idLista,
+            HttpSession sesion,
+            RedirectAttributes redirectAttributes) {
+
+        String uid = (String) sesion.getAttribute(AuthController.ATRIBUTO_UID);
+
+        try {
+            listaService.actualizarLista(uid,idLista,nombre, descripcion);
+            redirectAttributes.addFlashAttribute("mensaje", "Lista Actualizada correctamente");
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+
+        return "redirect:/listas";
+    }
+
+    @PostMapping("/listas/agregarJuego")
+    public String agregarJuego(
+            @RequestParam String idLista,
+            @RequestParam int appid,
+            HttpSession sesion,
+            RedirectAttributes redirectAttributes) {
+
+        String uid = (String) sesion.getAttribute(AuthController.ATRIBUTO_UID);
+
+        try {
+            listaService.agregarJuego(uid,idLista,appid);
+            redirectAttributes.addFlashAttribute("mensaje", "Lista Actualizada correctamente");
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+
+        return "redirect:/listas";
+    }
+
+    @PostMapping("/listas/quitarJuego")
+    public String quitarJuego(
+            @RequestParam String idLista,
+            @RequestParam int appid,
+            HttpSession sesion,
+            RedirectAttributes redirectAttributes) {
+
+        String uid = (String) sesion.getAttribute(AuthController.ATRIBUTO_UID);
+
+        try {
+            listaService.quitarJuego(uid,idLista,appid);
+            redirectAttributes.addFlashAttribute("mensaje", "Lista Actualizada correctamente");
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+
+        return "redirect:/listas";
+    }
+
+
+
+
 }

@@ -3,43 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Listas</title>
+    <title>Mis listas</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #17151f;
+            color: #f4f1fa;
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            color: #c4a7ff;
+        }
+
+        .lista {
+            margin: 24px 0;
+            padding: 20px;
+            border: 1px solid #393344;
+            border-radius: 12px;
+            background: #211e2b;
+        }
+
+        .carrusel {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 12px 2px 18px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .tarjeta-juego {
+            flex: 0 0 145px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #302b3b;
+            scroll-snap-align: start;
+        }
+
+        .tarjeta-juego img {
+            display: block;
+            width: 145px;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .tarjeta-juego h4 {
+            margin: 10px;
+            font-size: 14px;
+        }
+
+        .boton-quitar {
+            margin: 0 10px 10px;
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 6px;
+            background-color: #b91c1c;
+            color: white;
+            cursor: pointer;
+        }
+
+        .formulario {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        input, textarea, button {
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .mensaje {
+            margin: 16px 0;
+            color: #b7f7c5;
+        }
+
+        .error {
+            margin: 16px 0;
+            color: #ffaaaa;
+        }
+    </style>
 </head>
 <body>
 <a th:href="@{/}">Volver al catálogo</a>
-<h2>Mis listas</h2>
+<h1>Mis listas</h1>
 
-<p th:if="${listas.isEmpty()}">No tienes listas</p>
+<p class="mensaje" th:if="${mensaje}" th:text="${mensaje}"></p>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<p th:if="${listas.isEmpty()}">Todavía no tienes listas.</p>
 
-<ul>
-    <li th:each="lista : ${listas}">
-        <strong th:text="${lista.nombre}">Nombre</strong>
-        <span th:text="${lista.descripcion}">Descripción</span>
-        - <span th:text="${lista.gameIds.size()}">0</span> juegos
+<section class="lista" th:each="lista : ${listas}">
+    <h2>
+        <span th:text="${lista.nombre}">Nombre de la lista</span>
         <span th:if="${lista.predeterminada}">(predeterminada)</span>
-        <form th:action="@{/listas/borrar}" method="post">
-            <input type="hidden" name="idLista" th:value="${lista.id}">
-            <button type="submit"
-                    th:if="${!lista.predeterminada}">
-                Eliminar
-            </button>
-        </form>
-    </li>
-</ul>
+    </h2>
 
-<p th:if="${mensaje}" th:text="${mensaje}"></p>
-<p th:if="${error}" th:text="${error}"></p>
+    <p th:text="${lista.descripcion}">Descripción</p>
+    <p>
+        Juegos en la lista:
+        <span th:text="${lista.gameIds.size()}">0</span>
+    </p>
 
-<form th:action="@{/listas}" method="post">
+    <div th:with="juegos=${juegosPorLista[lista.id]}">
+        <p th:if="${juegos.isEmpty()}">Esta lista todavía no tiene juegos.</p>
+
+        <div class="carrusel">
+            <article class="tarjeta-juego" th:each="juego : ${juegos}">
+                <a th:href="@{/detalle(appid=${juego.appid})}">
+                    <img th:src="${juego.portadaUrl}"
+                         th:alt="${juego.nombre}"
+                         loading="lazy">
+                    <h4 th:text="${juego.nombre}">Nombre del juego</h4>
+                </a>
+
+                <form th:action="@{/listas/quitarJuego}" method="post">
+                    <input type="hidden" name="idLista" th:value="${lista.id}">
+                    <input type="hidden" name="appid" th:value="${juego.appid}">
+                    <button type="submit" class="boton-quitar">Eliminar</button>
+                </form>
+            </article>
+        </div>
+    </div>
+
+    <form th:action="@{/listas/agregarJuego}" method="post" class="formulario">
+        <input type="hidden" name="idLista" th:value="${lista.id}">
+        <label>
+            AppID para probar:
+            <input type="number" name="appid" min="1" required>
+        </label>
+        <button type="submit">Añadir juego</button>
+    </form>
+
+    <form th:if="${!lista.predeterminada}"
+          th:action="@{/listas/actualizar}"
+          method="post"
+          class="formulario">
+        <input type="hidden" name="idLista" th:value="${lista.id}">
+
+        <label>
+            Nombre:
+            <input type="text"
+                   name="nombre"
+                   th:value="${lista.nombre}"
+                   maxlength="50"
+                   required>
+        </label>
+
+        <label>
+            Descripción:
+            <textarea name="descripcion"
+                      th:text="${lista.descripcion}"
+                      maxlength="200"></textarea>
+        </label>
+
+        <button type="submit">Guardar cambios</button>
+    </form>
+
+    <form th:if="${!lista.predeterminada}"
+          th:action="@{/listas/borrar}"
+          method="post"
+          class="formulario">
+        <input type="hidden" name="idLista" th:value="${lista.id}">
+        <button type="submit">Eliminar lista</button>
+    </form>
+</section>
+
+<h2>Crear lista</h2>
+<form th:action="@{/listas}" method="post" class="formulario">
     <label for="nombre">Nombre</label>
-    <input id="nombre"
-           type="text"
-           name="nombre"
-           required>
+    <input id="nombre" type="text" name="nombre" maxlength="50" required>
 
     <label for="descripcion">Descripción</label>
-    <textarea id="descripcion"
-              name="descripcion"></textarea>
+    <textarea id="descripcion" name="descripcion" maxlength="200"></textarea>
 
     <button type="submit">Crear lista</button>
 </form>
