@@ -17,7 +17,31 @@
         <span th:text="${lista.descripcion}">Descripción</span>
         - <span th:text="${lista.gameIds.size()}">0</span> juegos
         <span th:if="${lista.predeterminada}">(predeterminada)</span>
+        <form th:action="@{/listas/borrar}" method="post">
+            <input type="hidden" name="idLista" th:value="${lista.id}">
+            <button type="submit"
+                    th:if="${!lista.predeterminada}">
+                Eliminar
+            </button>
+        </form>
     </li>
 </ul>
+
+<p th:if="${mensaje}" th:text="${mensaje}"></p>
+<p th:if="${error}" th:text="${error}"></p>
+
+<form th:action="@{/listas}" method="post">
+    <label for="nombre">Nombre</label>
+    <input id="nombre"
+           type="text"
+           name="nombre"
+           required>
+
+    <label for="descripcion">Descripción</label>
+    <textarea id="descripcion"
+              name="descripcion"></textarea>
+
+    <button type="submit">Crear lista</button>
+</form>
 </body>
 </html>
