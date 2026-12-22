@@ -17,6 +17,9 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
+# Copiar las credenciales de Firebase
+COPY secrets ./secrets
+
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "app.jar"]

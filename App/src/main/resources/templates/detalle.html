@@ -103,6 +103,11 @@
                    target="_blank"
                    rel="noopener noreferrer">Ver en Metacritic</a>
                 <p th:if="${juego.proximamente}">Próximamente</p>
+                <form th:if="${emailUsuario != null}" th:action="@{/listas/agregarJuego}" method="post">
+                    <input type="hidden" name="idLista" value="deseados">
+                    <input type="hidden" name="appid" th:value="${juego.appid}">
+                    <button type="submit">Añadir a la lista de deseados</button>
+                </form>
                 <div class="carrusel">
                     <img th:each="captura : ${juego.capturas}"
                          th:src="${captura.pathFull}"

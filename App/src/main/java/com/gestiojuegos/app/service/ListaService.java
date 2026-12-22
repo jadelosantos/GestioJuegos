@@ -86,6 +86,7 @@ public class ListaService {
             log.error("Firestore falló al crear la lista {}: {}", uid, e.getMessage());
             throw new IllegalStateException("No se pudo guardar la lista " + uid, e);
         }catch (ExecutionException e){
+            log.error("Firestore falló al crear la lista {}: {}", uid, e.getMessage());
             throw new IllegalStateException("Hubo un error en la ejecucion a la hora de guardar la lista " + uid, e);
         }
     }
@@ -101,7 +102,7 @@ public class ListaService {
                 referencia.delete().get();
                 log.info("Lista {} borrada por el usuario {}", idLista, uid);
             }else{
-                throw new IllegalArgumentException("No se pudo borrar la lista por que no existe o es la lista predeterminada" + idLista);
+                throw new IllegalArgumentException("No se pudo borrar la lista por que no existe o es la lista predeterminada" + " " + idLista);
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -234,14 +235,16 @@ public class ListaService {
             referencia.update(cambios).get();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            log.error("Firestore falló al agregar el juego: {} a  la lista {}: {}", appid, idLista, e.getMessage());
-            throw new IllegalStateException("No se pudo agregar el juego a la lista " + appid + " " + idLista, e);
+            log.error("Firestore falló al quitar el juego de la lista: {} a  la lista {}: {}", appid, idLista, e.getMessage());
+            throw new IllegalStateException("No se pudo quitar el juego de la  lista " + appid + " " + idLista, e);
         }catch (ExecutionException e){
-            log.error("Firestore falló al agregar el juego: {} la lista {}: {}", appid, idLista, e.getMessage());
-            throw new IllegalStateException("Hubo un error en la ejecucion a la hora agregar el juego a la lista " + appid + " " + idLista, e);
+            log.error("Firestore falló al quitar el juego: {} la lista {}: {}", appid, idLista, e.getMessage());
+            throw new IllegalStateException("Hubo un error en la ejecucion a la hora quitar el juego a la lista " + appid + " " + idLista, e);
         }
 
     }
+
+
 
 
 }
