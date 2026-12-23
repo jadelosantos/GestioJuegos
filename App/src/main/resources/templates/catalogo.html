@@ -101,6 +101,7 @@
                      loading="lazy">
                 <div class="datos">
                     <h2 th:text="${juego.nombre}">Nombre del juego</h2>
+                    <span th:if="${jugados.contains(juego.appid)}">Jugado</span>
                     <h2 th:text="${juego.descripcion}">Descripcion</h2>
                     <h2 th:text="${juego.edadRequerida}">EdadRequerida</h2>
                     <h2 th:text="${juego.soporteMando}">SoporteMando</h2>

@@ -181,17 +181,7 @@ public class ListaService {
             throw new IllegalArgumentException("La lista no existe o no se puede agregar un juego con ese ID");
         }
 
-        List<Lista> listas = listarLista(uid);
-
-        listas.stream()
-                .filter(lista -> lista.id().equals(idLista))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("La lista no existe"));
-
-        DocumentReference referencia = firestore.collection("users")
-                .document(uid)
-                .collection("lists")
-                .document(idLista);
+        DocumentReference referencia = referenciaExistente(uid,idLista);
 
         Map<String, Object> cambios = new HashMap<>();
         cambios.put("gameIds", FieldValue.arrayUnion(appid));
@@ -215,17 +205,7 @@ public class ListaService {
             throw new IllegalArgumentException("La lista no existe o no se puede agregar un juego con ese ID");
         }
 
-        List<Lista> listas = listarLista(uid);
-
-        listas.stream()
-                .filter(lista -> lista.id().equals(idLista))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("La lista no existe"));
-
-        DocumentReference referencia = firestore.collection("users")
-                .document(uid)
-                .collection("lists")
-                .document(idLista);
+        DocumentReference referencia = referenciaExistente(uid,idLista);
 
         Map<String, Object> cambios = new HashMap<>();
         cambios.put("gameIds", FieldValue.arrayRemove(appid));
@@ -244,7 +224,23 @@ public class ListaService {
 
     }
 
+    private DocumentReference referenciaExistente(String uid,String idLista){
+        DocumentReference referencia = firestore.collection("users").document(uid).collection("lists").document(idLista);
+        try {
+            if(!referencia.get().get().exists()){
+                throw new IllegalArgumentException("La lista no existe");
 
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            log.error("Firestore falló al encontrar la lista {}: {}", idLista, e.getMessage());
+            throw new IllegalStateException("No se pudo encontrar la lista");
+        } catch (ExecutionException e) {
+            log.error("Hub un error de ejecucion en la lista {}: {}", idLista, e.getMessage());
+            throw new IllegalStateException("No se pudo encontrar la lista");
+       }
+        return referencia;
+    }
 
 
 }

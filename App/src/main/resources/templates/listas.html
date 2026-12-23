@@ -64,6 +64,23 @@
             cursor: pointer;
         }
 
+        .estado-juego {
+            margin: 0 10px 10px;
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .jugado {
+            background-color: #15803d;
+        }
+
+        .no-jugado {
+            background-color: #b91c1c;
+        }
+
         .formulario {
             display: flex;
             flex-wrap: wrap;
@@ -128,6 +145,20 @@
                     <input type="hidden" name="idLista" th:value="${lista.id}">
                     <input type="hidden" name="appid" th:value="${juego.appid}">
                     <button type="submit" class="boton-quitar">Eliminar</button>
+                </form>
+
+                <form th:if="${jugados.contains(juego.appid)}"
+                      th:action="@{/listas/desmarcarJuego}"
+                      method="post">
+                    <input type="hidden" name="appid" th:value="${juego.appid}">
+                    <button type="submit" class="estado-juego jugado">Jugado</button>
+                </form>
+
+                <form th:unless="${jugados.contains(juego.appid)}"
+                      th:action="@{/listas/marcarJuego}"
+                      method="post">
+                    <input type="hidden" name="appid" th:value="${juego.appid}">
+                    <button type="submit" class="estado-juego no-jugado">No jugado</button>
                 </form>
             </article>
         </div>
